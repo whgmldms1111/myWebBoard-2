@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+</head>
+<body>
+    <h1>회원가입</h1>
+    <form name="reg" action="" method="post">
+    <table>
+        <tr>
+            <td>아이디</td>
+        <td><input type="text" name="userid"  placeholder="아이디를 입력하세요" required></td>
+        </tr>
+
+         <tr>
+            <td>암호</td>
+        <td><input type="password" name="password"  placeholder="암호를 입력하세요" required></td>
+        </tr>
+         <tr>
+            <td>이름</td>
+        <td><input type="text" name="name"  placeholder="이름을 입력하세요" required></td>
+        </tr>
+         <tr>
+            <td>email</td>
+        <td><input type="text" name="email"  placeholder="email을 입력하세요" required></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="회원가입"></td>
+        </tr>
+    </table>
+    </form>
+    <p id="notice" role="status">실습용 화면입니다. 입력한 정보는 전송되거나 저장되지 않습니다.</p>
+    <script>
+        const form = document.forms.reg;
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            document.getElementById('notice').textContent = '회원가입 화면 미리보기입니다. 가입 정보는 저장되지 않았습니다.';
+        });
+    </script>
+</body>
+</html>

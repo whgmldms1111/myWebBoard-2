@@ -10,6 +10,44 @@
 
  })
  .post(async(req,res) => {
+   // post data 가져오기
+   const { userid: userId, password: passwd, name, email } = req.body || {};
+   if (![userId, passwd, name, email].every(value => typeof value === 'string' && value.length > 0)) {
+      return res.status(400).send('필수값이 입력되지 않았습니다.');
+   }
+   // mysql 연결 불려오기
+   const dbconn = require('../db/dbConnect');
+   // 사용자 존재 여부 조회
+   try {
+      const sql = 'SELECT 1 FROM user WHERE userId = ? LIMIT 1';
+      const [rows] = await dbconn.execute(sql, [userId]);
+      if(rows.length > 0) {
+         console.log(' 중복 아이디 존재');
+         return res.render('register_res', {error:  true, msg: '이미 사용중인 아이디 입니다.'});
+      }
+   } catch (err) {
+      console.error('select 쿼리 실행 오류 발생:', err.code);
+      return res.status(500).send('쿼리 실행 오류가 발생했습니다.');
+
+   }
+   // 사용자 추가
+   try {
+      const sql = {
+         sql: 'INSERT INTO user VALUES (?, PASSWORD(?), ?, ?, NOW())',
+         values: [userId, passwd, name, email]
+      };
+      const [results] = await dbconn.query(sql);
+      console.log('사용자 등록 성공:', results);
+      return res.render('register_res', {error: false, name});
+   } catch (err) {
+      if (err.code === 'ER_DUP_ENTRY') {
+         return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
+      }
+      console.error('insert 쿼리 실행 오류 발생:', err.code);
+      return res.status(500).send('쿼리 실행 오류가 발생했습니다.');
+
+   }
+
 
  });
 

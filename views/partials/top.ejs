@@ -3,15 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= title %> · 우리 게시판</title>
+    <title><%= title %> · 삼육게시판</title>
     <link rel="stylesheet" href="/board.css">
 </head>
-<body>
-    <header><nav aria-label="주 메뉴">
-        <a class="brand" href="/">우리 게시판</a>
-        <% if (typeof userId !== 'undefined' && userId) { %>
-            <div class="account"><span><%= userId %>님</span>
-                <form action="/users/logout" method="post"><button class="plain">로그아웃</button></form>
-            </div>
-        <% } %>
-    </nav></header>
+<body class="<%= title === '로그인' || title === '회원가입' ? 'entry' : 'board' %>">
+    <header>
+        <nav aria-label="주 메뉴">
+            <a class="brand" href="/"><span class="notebook" aria-hidden="true">♥</span>삼육게시판</a>
+            <% if (typeof userId !== 'undefined' && userId) { %>
+                <div class="account"><span><%= userId %>님</span>
+                    <form action="/users/logout" method="post"><button class="plain">로그아웃</button></form>
+                </div>
+            <% } else if (title === '회원가입') { %>
+                <a class="nav-link" href="/users/login">로그인</a>
+            <% } else { %>
+                <a class="nav-link" href="/users/reg">회원가입</a>
+            <% } %>
+        </nav>
+    </header>
+    <figure class="friend-card">
+        <img src="/images/kitty-pochacco.webp" alt="키티는 편지를 들고, 포차코는 게시판에 하트 쪽지를 붙이고 있어요." width="720" height="720">
+        <figcaption>헬로키티와 포차코</figcaption>
+    </figure>

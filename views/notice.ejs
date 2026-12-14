@@ -1,0 +1,5 @@
+<%- include('partials/top', { title }) %>
+<main class="panel narrow"><h1><%= title %></h1><p><%= message %></p>
+    <a href="<%= back %>"><%= back === '/users/login' ? '로그인하기' : back.startsWith('/board/list') ? '글 목록' : '처음으로' %></a>
+</main>
+</body></html>

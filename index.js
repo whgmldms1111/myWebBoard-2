@@ -14,10 +14,6 @@ const app = express();
 // 포트 설정
 const PORT = Number(process.env.PORT) || 3000;
 
-app.get('/', (req,res) => {
-    res.status(200);
-    res.send('myWebBoard');
-});
 // 뷰 엔진 설정
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -32,17 +28,29 @@ app.use(express.urlencoded({ extended: true }));  //application/x-www-form-urlen
 //세션 설정
 const session = require('express-session');
 app.use(session({
-    secret: crypto.randomBytes(32).toString('hex'),
+    secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     cookie: { 
+        sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24
     }
 }));
 
+app.get('/', (req, res) => {
+    res.redirect(req.session.userId ? '/board/list' : '/users/login');
+});
+
 //라우터 미들웨어 등록
 app.use('/users', require('./routes/userRoutes'));
 app.use('/board', require('./routes/boardRoutes'));
+
+// DB 오류는 서버에서 확인하고 화면에는 안내만 표시
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    console.error('요청 처리 오류:', err.code || err.name);
+    res.status(500).render('notice', { title: '요청을 처리하지 못했습니다', message: '잠시 후 다시 시도해 주세요.', back: '/' });
+});
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {

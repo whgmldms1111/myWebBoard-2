@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> · 우리 게시판</title>
+    <link rel="stylesheet" href="/board.css">
+</head>
+<body>
+    <header><nav aria-label="주 메뉴">
+        <a class="brand" href="/">우리 게시판</a>
+        <% if (typeof userId !== 'undefined' && userId) { %>
+            <div class="account"><span><%= userId %>님</span>
+                <form action="/users/logout" method="post"><button class="plain">로그아웃</button></form>
+            </div>
+        <% } %>
+    </nav></header>

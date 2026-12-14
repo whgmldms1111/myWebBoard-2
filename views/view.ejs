@@ -1,0 +1,16 @@
+<%- include('partials/top', { title: '글 보기' }) %>
+<main class="panel">
+    <article>
+        <h1><%= row.title %></h1>
+        <p class="meta">작성자 <%= row.userid %> · <%= row.reg_date %> · 조회 <%= row.hit %></p>
+        <div class="content"><%= row.content %></div>
+    </article>
+    <div class="actions">
+        <a href="<%= back %>">글 목록</a>
+        <% if (userId === row.userid) { %>
+            <a href="/board/edit/<%= row.idx %><%= context %>">수정</a>
+            <a class="danger" href="/board/delete/<%= row.idx %><%= context %>">삭제</a>
+        <% } %>
+    </div>
+</main>
+</body></html>

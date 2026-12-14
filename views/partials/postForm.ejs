@@ -1,0 +1,6 @@
+<form method="post" class="stack">
+    <p class="meta">작성자 <strong><%= userId %></strong></p>
+    <label>제목<input name="title" maxlength="256" value="<%= post ? post.title : '' %>" required></label>
+    <label>내용<textarea name="content" rows="10" required><%= post ? post.content : '' %></textarea></label>
+    <div class="actions"><button><%= submit %></button><a href="<%= back %>">글 목록</a></div>
+</form>

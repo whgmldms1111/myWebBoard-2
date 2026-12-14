@@ -79,3 +79,30 @@ td.subject { white-space: normal; min-width: 110px; overflow-wrap: anywhere; }
     .entry .panel { max-width: 440px; }
     .search input { flex: 1 1 100px; }
 }
+
+.friend-corner { grid-column: 2; grid-row: 2; margin: clamp(40px, 8vh, 85px) 28px 36px 5px; min-width: 0; }
+.friend-corner .friend-card { margin: 0; }
+.entry .friend-corner { margin-right: 36px; }
+.sticker-group { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); background: #fbf6ee; padding: 8px 2px; }
+.sticker { display: block; width: 100%; aspect-ratio: 1; background: url('/images/character-stickers.webp') no-repeat; background-size: 400% 400%; }
+.friend-book { margin-top: 22px; padding: 13px 12px 10px; border: 1px dashed #b9b198; border-radius: 10px; background: #fffdf5; }
+.book-controls label { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 14px; font-weight: 750; }
+.friend-count, .catalog-link { color: #665956; font-size: 11px; }
+.friend-count { font-weight: 500; }
+.book-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.friend-portrait { display: grid; place-items: center; flex: 0 0 52px; height: 52px; border-radius: 50%; background: #f1e5e6; color: var(--berry); text-decoration: none; overflow: hidden; }
+.friend-portrait::before { content: '♥'; grid-area: 1 / 1; }
+.guest-picture { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; background: #fffaf5; }
+.friend-picker { flex: 1; min-width: 0; }
+.friend-picker select { width: 100%; font: inherit; font-size: 13px; color: var(--ink); border-radius: 5px; padding: 3px 2px; border: 1px solid #cbbcb2; background: white; }
+.next-friend { display: block; padding: 3px 0 0; font-size: 12px; background: none; color: var(--berry); }
+.next-friend:hover { background: none; text-decoration: underline; }
+.catalog-link { display: inline-block; margin-top: 5px; }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media (max-width: 720px) {
+    .friend-corner, .entry .friend-corner { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 25px auto 15px; padding: 0 14px; max-width: 440px; }
+    .friend-corner .friend-card { flex: 0 1 115px; min-width: 0; margin: 0; }
+    .friend-book { flex: 1; max-width: 215px; min-width: 0; margin-top: 0; padding: 8px 9px; }
+    .friend-corner .friend-card figcaption { display: block; font-size: 10px; line-height: 1.4; }
+    .friend-portrait { flex-basis: 38px; height: 38px; }
+}

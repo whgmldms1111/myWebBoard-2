@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= title %> · 삼육게시판</title>
     <link rel="stylesheet" href="/board.css">
+    <script defer src="/friends/book.js"></script>
 </head>
 <body class="<%= title === '로그인' || title === '회원가입' ? 'entry' : 'board' %>">
     <header>
@@ -21,7 +22,4 @@
             <% } %>
         </nav>
     </header>
-    <figure class="friend-card">
-        <img src="/images/kitty-pochacco.webp" alt="키티는 편지를 들고, 포차코는 게시판에 하트 쪽지를 붙이고 있어요." width="720" height="720">
-        <figcaption>헬로키티와 포차코</figcaption>
-    </figure>
+    <%- include('friendCorner', { title }) %>

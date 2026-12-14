@@ -1,0 +1,49 @@
+<%
+const stickers = [
+    '마이멜로디', '쿠로미', '시나모롤', '폼폼푸린',
+    '케로케로케로피', '한교동', '배드바츠마루', '턱시도샘',
+    '키키', '라라', '구데타마', '아히루노페클',
+    '마이스윗피아노', '우사하나', '초코캣', '코로코로쿠리링'
+];
+const pages = {
+    '로그인': { ids: [], guest: 'cinnamon' },
+    '회원가입': { ids: [0, 1], guest: 'wishmemell' },
+    '글 목록': { ids: [2, 3, 4, 5], guest: 'pochacco' },
+    '글쓰기': { ids: [8, 9], guest: 'cogimyun' },
+    '글 보기': { ids: [6, 7], guest: 'daniel' },
+    '글 수정': { ids: [14, 15], guest: 'marroncream' },
+    '글 삭제': { ids: [10, 11], guest: 'chibimaru' }
+};
+const card = pages[title] || { ids: [12, 13], guest: 'marumofubiyori' };
+%>
+<aside class="friend-corner" aria-label="산리오 친구들">
+    <figure class="friend-card">
+        <% if (!card.ids.length) { %>
+            <img src="/images/kitty-pochacco.webp" alt="헬로키티와 포차코가 편지와 쪽지로 게시판을 꾸미고 있어요." width="720" height="720">
+            <figcaption>헬로키티와 포차코</figcaption>
+        <% } else { %>
+            <div class="sticker-group" aria-hidden="true">
+                <% for (const id of card.ids) { %>
+                    <span class="sticker" style="background-position: <%= (id % 4) * 100 / 3 %>% <%= Math.floor(id / 4) * 100 / 3 %>%"></span>
+                <% } %>
+            </div>
+            <figcaption><%= card.ids.map(id => stickers[id]).join(' · ') %></figcaption>
+        <% } %>
+    </figure>
+    <div class="friend-book" data-first="<%= card.guest %>">
+        <div class="book-controls" hidden>
+            <label for="choose-friend">친구 수첩 <small class="friend-count"></small></label>
+            <div class="book-row">
+                <a class="friend-portrait" aria-label="선택한 친구 공식 프로필" href="https://www.sanrio.co.jp/characters/">
+                    <img class="guest-picture" alt="" width="56" height="56" referrerpolicy="no-referrer">
+                </a>
+                <div class="friend-picker">
+                    <select id="choose-friend"></select>
+                    <button type="button" class="next-friend">다음 친구 →</button>
+                </div>
+            </div>
+            <span class="sr-only guest-name" aria-live="polite"></span>
+        </div>
+        <a class="catalog-link" href="https://www.sanrio.co.jp/characters/">산리오 공식 도감 ↗</a>
+    </div>
+</aside>
